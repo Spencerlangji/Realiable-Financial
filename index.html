@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reliable Financial Services provides information and guidance on life insurance, mortgage protection, estate planning and annuities.">
+<title>Reliable Financial Services</title>
+
+<style>
+:root {
+  --green: #123b2b;
+  --dark: #09251b;
+  --gold: #d6ad55;
+  --white: #ffffff;
+  --light: #f5f7f5;
+  --text: #333333;
+}
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: var(--dark);
+  color: white;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--gold);
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+  font-size: 14px;
+}
+nav a:hover { color: var(--gold); }
+
+.hero {
+  min-height: 550px;
+  padding: 70px 6%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,rgba(9,37,27,.92),rgba(9,37,27,.45)),
+    url("https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=85&w=1400") center/cover;
+  color: white;
+}
+.hero-content { max-width: 700px; }
+.hero h1 { font-size: 48px; line-height: 1.2; }
+.hero p { font-size: 18px; }
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 13px 24px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: 15px;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover { background: #e7c675; }
+
+section { padding: 65px 6%; }
+.section-title {
+  text-align: center;
+  color: var(--green);
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+.section-subtitle {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 35px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 25px;
+}
+.card {
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  border-bottom: 3px solid var(--gold);
+  transition: .3s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { color: var(--green); }
+.card-icon { font-size: 35px; }
+
+.light-section { background: var(--light); }
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 40px;
+  align-items: center;
+}
+.about img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.contact-details {
+  background: var(--dark);
+  color: white;
+}
+.contact-details .section-title { color: var(--gold); }
+.contact-box {
+  background: #123b2b;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid rgba(214,173,85,.4);
+}
+.contact-box h3 { color: var(--gold); }
+.contact-box a {
+  color: white;
+  text-decoration: none;
+}
+.contact-box a:hover { color: var(--gold); }
+.contact-icon { font-size: 35px; }
+.contact-box p { overflow-wrap: anywhere; }
+
+form {
+  max-width: 700px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+form input, form select, form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+}
+form textarea { min-height: 130px; resize: vertical; }
+form button { width: 100%; }
+
+.faq-item {
+  background: white;
+  padding: 20px;
+  margin: 15px auto;
+  max-width: 850px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+.faq-item h3 { color: var(--green); }
+
+footer {
+  text-align: center;
+  background: var(--dark);
+  color: white;
+  padding: 30px 6%;
+}
+footer a { color: var(--gold); text-decoration: none; }
+
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 28px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,.3);
+  z-index: 1000;
+}
+.chat-window {
+  display: none;
+  position: fixed;
+  bottom: 95px;
+  right: 20px;
+  width: 350px;
+  max-width: calc(100vw - 30px);
+  height: 480px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.3);
+  overflow: hidden;
+  z-index: 1000;
+}
+.chat-header {
+  background: var(--green);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-header button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+.chat-messages {
+  height: 340px;
+  overflow-y: auto;
+  padding: 15px;
+  background: #f5f5f5;
+}
+.message {
+  padding: 10px 13px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  max-width: 85%;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bot-message {
+  background: white;
+  border: 1px solid #ddd;
+  color: #222;
+}
+.user-message {
+  background: var(--green);
+  color: white;
+  margin-left: auto;
+}
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #ddd;
+  padding: 10px;
+  gap: 5px;
+}
+.chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 20px;
+}
+.chat-input-area button {
+  background: var(--gold);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.quick-buttons button {
+  font-size: 12px;
+  background: #e6eee8;
+  border: 1px solid #ccc;
+  padding: 7px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+@media(max-width:700px) {
+  header { justify-content: center; text-align: center; }
+  nav { width: 100%; margin-top: 10px; }
+  nav a { display: inline-block; margin: 5px; }
+  .hero { min-height: 450px; padding: 50px 6%; }
+  .hero h1 { font-size: 34px; }
+  section { padding: 45px 5%; }
+  .chat-window { right: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Reliable Financial Services</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact-details">Contact</a>
+    <a href="#consultation">Consultation</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Protect Your Future. Build Your Legacy.</h1>
+    <p>
+      Helping individuals and families make informed financial
+      decisions through protection, planning and personalized
+      financial solutions.
+    </p>
+    <a href="#consultation" class="btn">Book a Consultation</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2 class="section-title">Our Financial Services</h2>
+  <p class="section-subtitle">
+    Explore solutions designed to help protect your family,
+    secure your assets and plan for tomorrow.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🏠</div>
+      <h3>Estate Planning</h3>
+      <p>
+        Plan for the future and help protect the financial
+        legacy you want to leave behind for your loved ones.
+      </p>
+      <a href="#consultation" class="btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h3>Mortgage Protection</h3>
+      <p>
+        Explore protection options designed to help your family
+        manage mortgage obligations during unexpected life events.
+      </p>
+      <a href="#consultation" class="btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">❤️</div>
+      <h3>Life Insurance</h3>
+      <p>
+        Explore life insurance options designed to help provide
+        financial support to your family and beneficiaries.
+      </p>
+      <a href="#consultation" class="btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Annuities</h3>
+      <p>
+        Learn about financial products that may help you create
+        a stream of income for retirement.
+      </p>
+      <a href="#consultation" class="btn">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="light-section" id="about">
+  <div class="about">
+    <div>
+      <h2>Guidance You Can Trust</h2>
+      <p>
+        At Reliable Financial Services, our goal is to help
+        individuals and families understand financial
+        protection and future planning.
+      </p>
+      <p>
+        We believe that financial security begins with
+        understanding your needs, exploring your options
+        and making informed decisions.
+      </p>
+      <p>
+        Whether you are planning for retirement, protecting
+        your family or preparing for the future, we are here
+        to help you navigate your options.
+      </p>
+      <a href="#consultation" class="btn">Talk to an Advisor</a>
+    </div>
+
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=85&w=1100"
+        alt="Financial professional meeting with clients">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT DETAILS -->
+<section class="contact-details" id="contact-details">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-subtitle">
+    Have questions about our services? Reach out to us
+    and our team will be happy to assist you.
+  </p>
+
+  <div class="cards">
+    <div class="contact-box">
+      <div class="contact-icon">📧</div>
+      <h3>Email Us</h3>
+      <p>
+        <a href="mailto:YOUR_EMAIL_ADDRESS">
+          YOUR_EMAIL_ADDRESS
+        </a>
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <div class="contact-icon">📞</div>
+      <h3>Call Us</h3>
+      <p>
+        <a href="tel:+15133327995">
+          +1 (513) 332-7995
+        </a>
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <div class="contact-icon">📍</div>
+      <h3>Our Office</h3>
+      <p>YOUR OFFICE ADDRESS</p>
+    </div>
+
+    <div class="contact-box">
+      <div class="contact-icon">🕒</div>
+      <h3>Business Hours</h3>
+      <p>Monday – Friday</p>
+      <p>9:00 AM – 5:00 PM</p>
+      <p>Weekends: By Appointment</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATION -->
+<section class="light-section" id="consultation">
+  <h2 class="section-title">Request a Consultation</h2>
+  <p class="section-subtitle">
+    Complete the form below to express your interest
+    in speaking with a financial advisor.
+  </p>
+
+  <form id="consultationForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+    <select id="service" required>
+      <option value="">Select a Service</option>
+      <option>Estate Planning</option>
+      <option>Mortgage Protection</option>
+      <option>Life Insurance</option>
+      <option>Annuities</option>
+      <option>General Financial Consultation</option>
+    </select>
+
+    <textarea id="message" placeholder="Tell us how we can help you"></textarea>
+
+    <button type="submit" class="btn">Submit Request</button>
+  </form>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>What is life insurance?</h3>
+    <p>
+      Life insurance is a contract in which an insurer may
+      provide a death benefit to designated beneficiaries
+      in exchange for premiums, subject to the policy terms.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What is mortgage protection?</h3>
+    <p>
+      Mortgage protection insurance is designed to help
+      cover mortgage obligations under certain circumstances,
+      depending on the policy.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What are annuities?</h3>
+    <p>
+      Annuities are financial contracts that may provide
+      income payments over a period of time, often during
+      retirement.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>How can I speak with an advisor?</h3>
+    <p>
+      You can complete our consultation form or use the
+      contact information provided on this website.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Does the consultation request cost anything?</h3>
+    <p>
+      Submit your request and our team can explain the
+      consultation process and any applicable fees.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3>Reliable Financial Services</h3>
+  <p>Protect Your Future. Build Your Legacy.</p>
+  <p>
+    <a href="#home">Home</a> |
+    <a href="#services">Services</a> |
+    <a href="#about">About</a> |
+    <a href="#contact-details">Contact</a>
+  </p>
+  <p>
+    Phone:
+    <a href="tel:+15133327995">+1 (513) 332-7995</a>
+  </p>
+  <p>&copy; <span id="year"></span> Reliable Financial Services. All Rights Reserved.</p>
+</footer>
+
+<!-- CHATBOT BUTTON -->
+<button class="chat-button" id="chatButton" aria-label="Open chat">💬</button>
+
+<!-- CHATBOT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div>
+      <strong>Financial Assistant</strong><br>
+      <small>Automated assistance</small>
+    </div>
+    <button id="closeChat" aria-label="Close chat">&times;</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot-message">
+      Hello! Welcome to Reliable Financial Services.
+
+      I am your virtual assistant. I can help you learn about our services and guide you toward requesting a consultation.
+
+      How can I help you today?
+    </div>
+
+    <div class="quick-buttons">
+      <button onclick="quickQuestion('Tell me about life insurance')">Life Insurance</button>
+      <button onclick="quickQuestion('Tell me about mortgage protection')">Mortgage Protection</button>
+      <button onclick="quickQuestion('Tell me about estate planning')">Estate Planning</button>
+      <button onclick="quickQuestion('Tell me about annuities')">Annuities</button>
+      <button onclick="quickQuestion('How do I book a consultation?')">Book Consultation</button>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Type your question...">
+    <button id="sendChat">Send</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const chatButton = document.getElementById("chatButton");
+const chatWindow = document.getElementById("chatWindow");
+const closeChat = document.getElementById("closeChat");
+const chatMessages = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+const sendChat = document.getElementById("sendChat");
+
+chatButton.onclick = function() {
+  chatWindow.style.display = "block";
+  chatInput.focus();
+};
+
+closeChat.onclick = function() {
+  chatWindow.style.display = "none";
+};
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function quickQuestion(question) {
+  chatInput.value = question;
+  sendMessage();
+}
+
+function getBotResponse(input) {
+  const text = input.toLowerCase();
+
+  if (
+    text.includes("hello") ||
+    text.includes("hi") ||
+    text.includes("hey") ||
+    text.includes("good morning") ||
+    text.includes("good afternoon") ||
+    text.includes("good evening")
+  ) {
+    return "Hello! Welcome to Reliable Financial Services. How can I help you today? You can ask me about life insurance, mortgage protection, estate planning, annuities or consultations.";
+  }
+
+  if (text.includes("life insurance") || text.includes("life policy")) {
+    return "Life insurance can help provide financial support to your beneficiaries after your death, subject to policy terms. Common options include Term Life, Whole Life, Universal Life and Final Expense insurance. Would you like to request a consultation?";
+  }
+
+  if (text.includes("term life") || text.includes("term insurance")) {
+    return "Term life insurance generally provides coverage for a specified period, such as 10, 20 or 30 years. It is often considered for temporary financial protection. Policy terms and availability vary.";
+  }
+
+  if (text.includes("whole life")) {
+    return "Whole life insurance is a type of permanent life insurance that may include guaranteed cash value and a death benefit, subject to the policy contract. Premiums are often higher than term insurance.";
+  }
+
+  if (
+    text.includes("iul") ||
+    text.includes("indexed universal life") ||
+    text.includes("universal life")
+  ) {
+    return "Indexed Universal Life (IUL) is a form of permanent life insurance with cash value that may be linked to an index's performance according to policy terms. It involves costs, limitations and risks. A qualified advisor can explain the details.";
+  }
+
+  if (text.includes("final expense") || text.includes("burial")) {
+    return "Final expense insurance is generally designed to help beneficiaries manage expenses such as funeral costs and other end-of-life expenses. Eligibility, pricing and benefits depend on the policy.";
+  }
+
+  if (
+    text.includes("mortgage protection") ||
+    text.includes("mortgage insurance")
+  ) {
+    return "Mortgage protection insurance may help your family manage mortgage payments if a covered event occurs. Coverage varies by policy. You can request a consultation to explore available options.";
+  }
+
+  if (
+    text.includes("estate") ||
+    text.includes("legacy") ||
+    text.includes("inheritance")
+  ) {
+    return "Estate planning involves organizing how assets, responsibilities and wishes will be managed and distributed. It may involve wills, trusts, beneficiary designations and other legal arrangements. Legal advice may be appropriate.";
+  }
+
+  if (text.includes("annuity") || text.includes("retirement")) {
+    return "Annuities are insurance contracts that may offer income payments for a specified period or for life, depending on the contract. Features, fees, guarantees and risks vary. We can help you request a consultation.";
+  }
+
+  if (
+    text.includes("price") ||
+    text.includes("cost") ||
+    text.includes("quote") ||
+    text.includes("premium")
+  ) {
+    return "The cost of a financial or insurance product depends on factors such as the type of product, coverage, age, health, eligibility and policy terms. Please request a consultation for a personalized quote.";
+  }
+
+  if (
+    text.includes("consultation") ||
+    text.includes("appointment") ||
+    text.includes("book") ||
+    text.includes("advisor") ||
+    text.includes("meeting")
+  ) {
+    return "You can request a consultation by filling out the form on our website. Please visit the Consultation section and submit your name, email, phone number and the service you are interested in.";
+  }
+
+  if (
+    text.includes("contact") ||
+    text.includes("phone") ||
+    text.includes("email") ||
+    text.includes("address") ||
+    text.includes("call")
+  ) {
+    return "You can contact Reliable Financial Services at +1 (513) 332-7995. Tap the phone number in our Contact Us section to call.";
+  }
+
+  if (text.includes("thank")) {
+    return "You're welcome! Thank you for contacting Reliable Financial Services. Let me know if you have any other questions.";
+  }
+
+  if (text.includes("help")) {
+    return "I can assist you with information about Life Insurance, Mortgage Protection, Estate Planning, Annuities, pricing questions and consultation requests. What would you like to know?";
+  }
+
+  return "Thank you for your question. I can provide general information about Life Insurance, Mortgage Protection, Estate Planning and Annuities. For questions specific to your situation, please request a consultation with our team.";
+}
+
+function sendMessage() {
+  const input = chatInput.value.trim();
+
+  if (!input) return;
+
+  addMessage(input, "user-message");
+  chatInput.value = "";
+
+  const response = getBotResponse(input);
+
+  setTimeout(function() {
+    addMessage(response, "bot-message");
+  }, 400);
+}
+
+sendChat.onclick = sendMessage;
+
+chatInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
+});
+
+// Consultation form demonstration
+document.getElementById("consultationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const service = document.getElementById("service").value;
+
+  alert(
+    "Thank you, " + name +
+    "! Your consultation request for " + service +
+    " has been prepared. Please connect this form to an email or backend service to receive submissions."
+  );
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
